@@ -60,6 +60,19 @@ export default function HomePage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKey);
+    };
+  }, [mobileMenuOpen]);
+
   // Normalized scroll progress through Hero (0 to 1)
   const heroProgress = Math.min(Math.max(scrollY / (windowHeight || 800), 0), 1);
 
@@ -74,29 +87,29 @@ export default function HomePage() {
         ============================================================
       */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 bg-white transition-shadow duration-200 ${scrolled
-          ? "shadow-[0_2px_12px_rgba(25,39,34,0.06)] border-b border-[#D8D5CC]"
-          : "border-b border-[#E8E4DB]"
-          }`}
+        className={`fixed top-0 inset-x-0 z-50 bg-white border-b border-[#D8D5CC] transition-shadow duration-200 ${
+          scrolled ? "shadow-[0_2px_12px_rgba(25,39,34,0.08)]" : ""
+        }`}
       >
-        <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 h-16 md:h-[72px] flex items-center justify-between">
-          {/* Logo on Left: OWN IT INDIA + Indian Tricolour Wave */}
-          <Link href="/" className="flex items-center gap-3 group py-1">
-            <div className="flex flex-col leading-[0.88]">
-              <span className="text-[20px] md:text-[22px] font-black tracking-tight font-display text-[#192722]">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 h-16 md:h-[72px] flex items-center justify-between gap-2">
+          {/* Logo on Left: Single-line on Mobile, Stacked on Desktop + Tricolour Wave */}
+          <Link href="/" className="flex items-center gap-2 lg:gap-3 group py-1 shrink-0">
+            <div className="flex flex-row items-center gap-1 lg:flex-col lg:items-start lg:gap-0 leading-none lg:leading-[0.88]">
+              <span className="text-[15.5px] sm:text-[18px] lg:text-[22px] font-black tracking-tight font-display text-[#192722] whitespace-nowrap">
                 OWN IT
               </span>
-              <span className="text-[20px] md:text-[22px] font-black tracking-tight font-display text-[#192722]">
+              <span className="text-[15.5px] sm:text-[18px] lg:text-[22px] font-black tracking-tight font-display text-[#192722] whitespace-nowrap">
                 INDIA
               </span>
             </div>
 
             {/* Indian Tricolour Wave Mark */}
             <svg
-              className="w-14 h-7 -mt-0.5 ml-0.5"
+              className="w-9 h-5 sm:w-11 sm:h-5 lg:w-14 lg:h-7 -mt-0.5"
               viewBox="0 0 68 28"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
               <path
                 d="M1 18C15 18 28 5 66 5C44 8.5 30 16 12 18Z"
@@ -137,7 +150,7 @@ export default function HomePage() {
             })}
           </nav>
 
-          {/* Action CTA Button */}
+          {/* Desktop Action CTA Button */}
           <div className="hidden lg:flex items-center space-x-3">
             <Link
               href="/get-involved"
@@ -148,47 +161,120 @@ export default function HomePage() {
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-[#192722] hover:text-[#F36B16] transition-colors"
-            aria-label="Toggle navigation"
-          >
-            {mobileMenuOpen ? <X className="w-7 h-7" /> : <Menu className="w-7 h-7" />}
-          </button>
-        </div>
+          {/* Mobile Right Controls: Compact CTA Button + Hamburger Sidebar Trigger */}
+          <div className="lg:hidden flex items-center gap-2 shrink-0">
+            <Link
+              href="/get-involved"
+              className="inline-flex items-center gap-1 bg-[#F36B16] hover:bg-[#df5c0c] text-white text-[10.5px] sm:text-xs uppercase tracking-wider font-bold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full shadow-xs transition-colors whitespace-nowrap"
+            >
+              <span>Get Involved</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
 
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-[#D8D5CC] px-6 py-6 space-y-3 shadow-xl">
-            {NAV_ITEMS.map((item) => {
-              const isActive = item.href === "/";
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`block px-3 py-2 text-base font-semibold rounded-md ${isActive
-                    ? "text-[#F36B16] bg-[#FDF5F3] font-bold"
-                    : "text-[#202824] hover:bg-[#F5F2EB]"
-                    }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="p-1.5 text-[#192722] hover:text-[#F36B16] transition-colors rounded-md"
+              aria-label="Open navigation sidebar"
+              aria-expanded={mobileMenuOpen}
+            >
+              <Menu className="w-6 h-6" />
+            </button>
           </div>
-        )}
+        </div>
       </header>
+
+      {/* Mobile Slide-Over Hamburger Sidebar */}
+      <div
+        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
+          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        aria-hidden={!mobileMenuOpen}
+      >
+        {/* Backdrop */}
+        <div
+          className="absolute inset-0 bg-[#0D1713]/50 backdrop-blur-[2px]"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+
+        {/* Right Sidebar Drawer */}
+        <aside
+          aria-label="Mobile Navigation"
+          className={`absolute top-0 right-0 bottom-0 w-[290px] sm:w-[320px] max-w-[85vw] bg-white shadow-2xl border-l border-[#D8D5CC] flex flex-col justify-between transition-transform duration-300 ease-out ${
+            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div>
+            {/* Sidebar Header */}
+            <div className="h-16 px-5 border-b border-[#D8D5CC] flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <span className="text-[16px] font-black tracking-tight font-display text-[#192722]">
+                  OWN IT INDIA
+                </span>
+                <svg className="w-9 h-4.5" viewBox="0 0 68 28" fill="none" aria-hidden="true">
+                  <path d="M1 18C15 18 28 5 66 5C44 8.5 30 16 12 18Z" fill="#F36B16" />
+                  <path d="M5 20C19 20 32 8 66 6C44 11 30 18 14 20Z" fill="#FFFFFF" stroke="#D8D5CC" strokeWidth="0.7" />
+                  <path d="M9 22C23 22 35 11 66 7C42 14.5 26 22 15 24Z" fill="#138808" />
+                </svg>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-1.5 text-[#192722] hover:text-[#F36B16] rounded-md transition-colors"
+                aria-label="Close navigation sidebar"
+              >
+                <X className="w-6 h-6" />
+              </button>
+            </div>
+
+            {/* Sidebar Links */}
+            <nav className="px-4 py-5 space-y-1.5">
+              {NAV_ITEMS.map((item) => {
+                const isActive = item.href === "/";
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between px-4 py-3 text-[15px] font-semibold rounded-xl transition-colors ${
+                      isActive
+                        ? "text-[#F36B16] bg-[#FDF5F3] font-bold"
+                        : "text-[#202824] hover:bg-[#F5F2EB]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && <span className="w-2 h-2 rounded-full bg-[#F36B16]" />}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* Sidebar Bottom CTA */}
+          <div className="p-5 border-t border-[#D8D5CC] bg-[#FAF9F5] space-y-3">
+            <Link
+              href="/get-involved"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-2 w-full bg-[#F36B16] hover:bg-[#df5c0c] text-white text-xs uppercase tracking-wider font-bold px-5 py-3.5 rounded-full shadow-sm transition-colors"
+            >
+              <span>Get Involved</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <p className="text-[11.5px] text-center text-[#59615C] font-medium">
+              Viksit Bharat begins with <span className="text-[#F36B16] font-semibold">Viksit Nagrik</span>.
+            </p>
+          </div>
+        </aside>
+      </div>
 
       {/* 
         ============================================================
         SECTION 1: HERO SECTION (Bold Kinetic Scroll Animation)
         ============================================================
       */}
-      <section className="relative w-full h-screen h-[100dvh] overflow-hidden bg-[#ECEFEF] text-[#192722] flex flex-col justify-between select-none pt-16 md:pt-[72px] border-b border-[#D8D5CC]">
-        {/* Background Visual Layer with Dynamic Zoom & Parallax */}
-        <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+      <section className="relative w-full min-h-screen min-h-[100dvh] lg:h-screen lg:h-[100dvh] overflow-hidden bg-[#ECEFEF] text-[#192722] flex flex-col justify-between select-none pt-16 md:pt-[72px] border-b border-[#D8D5CC]">
+        {/* DESKTOP Background Visual Layer with Dynamic Zoom & Parallax */}
+        <div className="hidden lg:block absolute inset-0 z-0 overflow-hidden pointer-events-none">
           {/* Static Preview Image: Shown initially while video loads, underneath */}
           <img
             src="/clean-road.jpg"
@@ -204,6 +290,7 @@ export default function HomePage() {
           <video
             ref={videoRef}
             src="/hero-video.mp4"
+            poster="/clean-road.jpg"
             autoPlay
             loop
             muted
@@ -229,14 +316,6 @@ export default function HomePage() {
             }}
           />
 
-          {/* Top-Right Ambient Brightness Light Glow (Subtle and delicate) */}
-          <div
-            className="absolute top-0 right-0 w-[45%] h-[45%] pointer-events-none"
-            style={{
-              background: "radial-gradient(ellipse at 100% 0%, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0) 70%)",
-            }}
-          />
-
           {/* Seamless Horizontal Greyish Gradient Mask to blend with the video */}
           <div
             className="absolute inset-0 pointer-events-none transition-opacity duration-75"
@@ -247,16 +326,16 @@ export default function HomePage() {
           />
         </div>
 
-        {/* Hero Content (Left Side) with Kinetic Sliding Scroll Animation */}
-        <div className="relative z-20 flex-grow flex items-center">
-          <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
+        {/* Hero Content (Left Side on Desktop, Clean Editorial Top Block on Mobile) */}
+        <div className="relative z-20 lg:flex-grow flex items-center pt-7 pb-6 sm:pt-10 sm:pb-8 lg:py-0">
+          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-14">
             <div
-              className={`max-w-[700px] space-y-5 md:space-y-6 transition-all duration-700 ease-out ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+              className={`max-w-[700px] space-y-4 sm:space-y-5 md:space-y-6 transition-all duration-700 ease-out ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
             >
 
               {/* Main Heading: Dynamic Kinetic Split on Scroll */}
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-[76px] font-black text-[#192722] leading-[1.01] tracking-tight font-display">
+              <h1 className="text-[clamp(2.2rem,9vw,3.4rem)] sm:text-6xl md:text-7xl lg:text-[76px] font-black text-[#192722] leading-[1.03] tracking-tight font-display">
                 {/* Line 1: Slides Left on Scroll */}
                 <span
                   className="block will-change-transform transition-transform duration-75 ease-out"
@@ -282,30 +361,30 @@ export default function HomePage() {
 
               {/* Description + Tagline + Buttons Container: Sinks & Fades on Scroll */}
               <div
-                className="space-y-5 md:space-y-6 will-change-transform transition-all duration-75 ease-out"
+                className="space-y-4 sm:space-y-5 md:space-y-6 will-change-transform transition-all duration-75 ease-out"
                 style={{
                   transform: `translate3d(0, ${heroProgress * 90}px, 0) scale(${1 - heroProgress * 0.08})`,
                   opacity: Math.max(1 - heroProgress * 1.25, 0),
                 }}
               >
                 {/* Description */}
-                <p className="text-base sm:text-lg text-[#3F4943] font-normal leading-relaxed max-w-[600px]">
+                <p className="text-[15px] sm:text-lg text-[#3F4943] font-normal leading-relaxed max-w-[600px]">
                   An independent, citizen-led initiative working to promote responsible citizenship and inspire positive behavioural change.
                 </p>
 
                 {/* Tagline with orange horizontal accent rule */}
-                <div className="space-y-2.5 pt-1">
+                <div className="space-y-2 pt-0.5">
                   <div className="w-12 h-[3.5px] bg-[#F36B16] rounded-full" />
-                  <p className="text-lg sm:text-xl font-bold italic tracking-wide text-[#192722]">
+                  <p className="text-[clamp(13.5px,3.85vw,16.5px)] sm:text-xl font-bold italic tracking-normal sm:tracking-wide text-[#192722] whitespace-nowrap">
                     Viksit Bharat begins with <span className="text-[#F36B16]">Viksit Nagrik</span>.
                   </p>
                 </div>
 
-                {/* Two Horizontal Rounded Pill Buttons */}
-                <div className="pt-2 flex flex-wrap items-center gap-4">
+                {/* Two Rounded Pill Buttons (Full-width stacked nicely on small mobile, inline on sm+) */}
+                <div className="pt-1 flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4">
                   <Link
                     href="/reality"
-                    className="group inline-flex items-center justify-center px-8 py-3.5 bg-[#F36B16] hover:bg-[#df5c0c] text-white font-bold text-sm sm:text-[15px] rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105 active:scale-95"
+                    className="group w-full sm:w-auto inline-flex items-center justify-center px-7 sm:px-8 py-3.5 bg-[#F36B16] hover:bg-[#df5c0c] text-white font-bold text-sm sm:text-[15px] rounded-full transition-all duration-300 shadow-md hover:shadow-xl hover:scale-105 active:scale-95"
                   >
                     <span>Explore the Reality</span>
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" />
@@ -313,7 +392,7 @@ export default function HomePage() {
 
                   <Link
                     href="/about"
-                    className="inline-flex items-center justify-center px-8 py-3.5 bg-transparent hover:bg-[#192722] hover:text-white text-[#192722] font-semibold text-sm sm:text-[15px] rounded-full border border-[#192722] transition-all duration-300 hover:scale-105 active:scale-95"
+                    className="w-full sm:w-auto inline-flex items-center justify-center px-7 sm:px-8 py-3.5 bg-white/75 lg:bg-transparent hover:bg-[#192722] hover:text-white text-[#192722] font-semibold text-sm sm:text-[15px] rounded-full border border-[#192722] transition-all duration-300 hover:scale-105 active:scale-95"
                   >
                     Who We Are
                   </Link>
@@ -324,7 +403,32 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Interactive Bottom Scroll Cue (Gracefully fades on scroll) */}
+        {/* MOBILE & TABLET Edge-to-Edge Full-Width & Remaining-Height Video Showcase */}
+        <div className="lg:hidden relative z-10 w-full flex-1 min-h-[240px] sm:min-h-[300px] overflow-hidden bg-[#192722]">
+          <img
+            src="/clean-road.jpg"
+            alt="Indian urban road with moving traffic"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <video
+            src="/hero-video.mp4"
+            poster="/clean-road.jpg"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            className="absolute inset-0 z-10 w-full h-full object-cover object-center"
+            style={{ filter: "brightness(1.04) contrast(1.04)" }}
+          />
+          <div
+            className="absolute top-0 inset-x-0 h-7 z-20 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(180deg, #ECEFEF 0%, rgba(236,239,239,0.45) 50%, rgba(236,239,239,0) 100%)",
+            }}
+          />
+        </div>
 
       </section>
 
