@@ -9,7 +9,7 @@ export default function WhyOwnItIndia() {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true });
 
   return (
-    <section ref={ref} className="relative w-full bg-[#F9F8F4] py-12 lg:py-16 px-6 sm:px-10 lg:px-14 overflow-hidden border-b border-[#E8E4DB]">
+    <section ref={ref} className="relative w-full bg-[#F9F8F4] py-8 sm:py-10 lg:py-16 px-4 sm:px-10 lg:px-14 overflow-hidden border-b border-[#E8E4DB]">
       {/* 
         ============================================================
         DECORATIVE BACKGROUND ELEMENTS (Tricolour & Bottom Skyline)
@@ -78,7 +78,7 @@ export default function WhyOwnItIndia() {
         MAIN TWO-COLUMN CONTAINER (Balanced & Proportional)
         ============================================================
       */}
-      <div className="relative z-10 max-w-[1380px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-10 xl:gap-14">
+      <div className="relative z-10 max-w-[1380px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-7 lg:gap-10 xl:gap-14">
         
         {/* ========================================================
             LEFT SIDE — TEXT AND FOUR ICONS (52% width)
@@ -86,49 +86,45 @@ export default function WhyOwnItIndia() {
         <div className="w-full lg:w-[52%] flex flex-col items-start text-left">
           
           {/* Top Eyebrow Short Orange Horizontal Line */}
-          <div className="w-[60px] h-[3.5px] bg-[#E96832] mb-3.5 rounded-full" />
+          <div className="w-[48px] lg:w-[60px] h-[3px] lg:h-[3.5px] bg-[#E96832] mb-2.5 lg:mb-3.5 rounded-full" />
 
           {/* Heading */}
-          <h3 className="font-display font-[750] text-[22px] sm:text-[26px] text-[#192722] leading-tight mb-2">
+          <h3 className="font-display font-[750] text-[19px] sm:text-[23px] lg:text-[26px] text-[#192722] leading-tight mb-1.5 lg:mb-2">
             Why Own It India
           </h3>
 
           {/* Main Heading: Scaled to compact 46px on desktop */}
-          <h2 className="font-display font-extrabold text-[30px] sm:text-[38px] lg:text-[46px] text-[#192722] leading-[1.08] tracking-tight">
+          <h2 className="font-display font-extrabold text-[26px] sm:text-[36px] lg:text-[46px] text-[#192722] leading-[1.1] lg:leading-[1.08] tracking-tight">
             A better country is built<br />
             through <span className="text-[#E96832]">everyday actions.</span>
           </h2>
 
           {/* Subheading: Compact 18px */}
-          <p className="font-sans text-[16px] sm:text-[18.5px] font-normal text-[#202824] mt-3 leading-snug">
+          <p className="font-sans text-[15px] sm:text-[17px] lg:text-[18.5px] font-normal text-[#202824] mt-2 lg:mt-3 leading-snug">
             Citizenship is more than a status. It is a daily practice.
           </p>
 
           {/* 
             ========================================================
             FOUR CIVIC VALUES GRID
-            - 4 equal-width boxes in a horizontal grid layout
-            - Staggered scroll entrance
-            - Soft Icon Badge with hover transition to solid green
-            - Border #E6E4DF, rounded-2xl, smooth lift on hover
             ======================================================== 
           */}
-          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-3.5 mt-5">
+          <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 mt-4 lg:mt-5">
             {civicValues.map((item, idx) => (
               <div
                 key={idx}
-                className={`group relative flex flex-col items-center justify-center text-center bg-white rounded-2xl px-2.5 py-4 border border-[#E6E4DF] shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#2E7D32] hover:shadow-[0_12px_28px_rgba(46,125,50,0.12)] cursor-pointer min-h-[136px] ${
+                className={`group relative flex flex-col items-center justify-center text-center bg-white rounded-xl lg:rounded-2xl px-2 py-3 lg:px-2.5 lg:py-4 border border-[#E6E4DF] shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all duration-500 hover:-translate-y-1.5 hover:border-[#2E7D32] hover:shadow-[0_12px_28px_rgba(46,125,50,0.12)] cursor-pointer min-h-[106px] lg:min-h-[136px] ${
                   inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
                 }`}
                 style={{ transitionDelay: `${120 * idx + 100}ms` }}
               >
                 {/* Soft Icon Badge */}
-                <div className="mb-3.5 flex items-center justify-center w-12 h-12 rounded-2xl bg-[#EEF6F0] text-[#1B6B3A] transition-all duration-300 group-hover:bg-[#1B6B3A] group-hover:text-white group-hover:scale-110 group-hover:rotate-2">
+                <div className="mb-2 lg:mb-3.5 flex items-center justify-center w-10 h-10 lg:w-12 lg:h-12 rounded-xl lg:rounded-2xl bg-[#EEF6F0] text-[#1B6B3A] transition-all duration-300 group-hover:bg-[#1B6B3A] group-hover:text-white group-hover:scale-110 group-hover:rotate-2">
                   {item.icon}
                 </div>
 
                 {/* Label */}
-                <h3 className="text-[12.5px] sm:text-[13px] font-semibold leading-snug text-[#1C1D20] text-center max-w-[150px]">
+                <h3 className="text-[11.5px] sm:text-[12.5px] lg:text-[13px] font-semibold leading-snug text-[#1C1D20] text-center max-w-[150px]">
                   {item.title}
                 </h3>
               </div>
@@ -136,18 +132,18 @@ export default function WhyOwnItIndia() {
           </div>
 
           {/* Description Paragraphs */}
-          <p className="font-sans text-[14.5px] sm:text-[15.5px] font-normal text-[#3F4943] leading-[1.6] mt-5 max-w-[620px]">
+          <p className="font-sans text-[13.5px] sm:text-[15px] lg:text-[15.5px] font-normal text-[#3F4943] leading-[1.55] lg:leading-[1.6] mt-4 lg:mt-5 max-w-[620px]">
             We believe that the country we experience is shaped not only by large decisions and national ambitions, but also by the everyday choices of its people.
           </p>
 
-          <p className="font-sans text-[14.5px] sm:text-[15.5px] font-normal text-[#3F4943] leading-[1.6] mt-3 max-w-[620px]">
+          <p className="font-sans text-[13.5px] sm:text-[15px] lg:text-[15.5px] font-normal text-[#3F4943] leading-[1.55] lg:leading-[1.6] mt-2.5 lg:mt-3 max-w-[620px]">
             Own It India uses content, storytelling, campaigns, education and community engagement to encourage people to take ownership of their actions and contribute to a better India.
           </p>
 
           {/* CTA Button */}
           <Link
             href="/about"
-            className="group inline-flex items-center justify-center gap-2.5 bg-[#E96832] hover:bg-[#CF4935] text-white font-sans text-[15px] font-bold px-[28px] py-[13px] rounded-full mt-5 transition-all duration-200 shadow-sm"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#E96832] hover:bg-[#CF4935] text-white font-sans text-sm lg:text-[15px] font-bold px-6 py-3 lg:px-[28px] lg:py-[13px] rounded-full mt-4 lg:mt-5 transition-all duration-200 shadow-sm"
           >
             <span>Discover Our Purpose</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />

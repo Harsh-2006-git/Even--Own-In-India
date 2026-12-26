@@ -87,9 +87,8 @@ export default function HomePage() {
         ============================================================
       */}
       <header
-        className={`fixed top-0 inset-x-0 z-50 bg-white border-b border-[#D8D5CC] transition-shadow duration-200 ${
-          scrolled ? "shadow-[0_2px_12px_rgba(25,39,34,0.08)]" : ""
-        }`}
+        className={`fixed top-0 inset-x-0 z-50 bg-white border-b border-[#D8D5CC] transition-shadow duration-200 ${scrolled ? "shadow-[0_2px_12px_rgba(25,39,34,0.08)]" : ""
+          }`}
       >
         <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-14 h-16 md:h-[72px] flex items-center justify-between gap-2">
           {/* Logo on Left: Single-line on Mobile, Stacked on Desktop + Tricolour Wave */}
@@ -186,9 +185,8 @@ export default function HomePage() {
 
       {/* Mobile Slide-Over Hamburger Sidebar */}
       <div
-        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
-          mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
-        }`}
+        className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${mobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          }`}
         aria-hidden={!mobileMenuOpen}
       >
         {/* Backdrop */}
@@ -200,9 +198,8 @@ export default function HomePage() {
         {/* Right Sidebar Drawer */}
         <aside
           aria-label="Mobile Navigation"
-          className={`absolute top-0 right-0 bottom-0 w-[290px] sm:w-[320px] max-w-[85vw] bg-white shadow-2xl border-l border-[#D8D5CC] flex flex-col justify-between transition-transform duration-300 ease-out ${
-            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
-          }`}
+          className={`absolute top-0 right-0 bottom-0 w-[290px] sm:w-[320px] max-w-[85vw] bg-white shadow-2xl border-l border-[#D8D5CC] flex flex-col justify-between transition-transform duration-300 ease-out ${mobileMenuOpen ? "translate-x-0" : "translate-x-full"
+            }`}
         >
           <div>
             {/* Sidebar Header */}
@@ -236,11 +233,10 @@ export default function HomePage() {
                     key={item.label}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-4 py-3 text-[15px] font-semibold rounded-xl transition-colors ${
-                      isActive
+                    className={`flex items-center justify-between px-4 py-3 text-[15px] font-semibold rounded-xl transition-colors ${isActive
                         ? "text-[#F36B16] bg-[#FDF5F3] font-bold"
                         : "text-[#202824] hover:bg-[#F5F2EB]"
-                    }`}
+                      }`}
                   >
                     <span>{item.label}</span>
                     {isActive && <span className="w-2 h-2 rounded-full bg-[#F36B16]" />}
@@ -299,9 +295,8 @@ export default function HomePage() {
             onLoadedData={() => setIsVideoLoaded(true)}
             onCanPlay={() => setIsVideoLoaded(true)}
             onPlaying={() => setIsVideoLoaded(true)}
-            className={`absolute right-0 bottom-0 top-0 w-full lg:w-[68%] xl:w-[64%] h-full object-cover object-[78%_center] will-change-transform transition-opacity duration-1000 ease-in-out ${
-              isVideoLoaded ? "opacity-100" : "opacity-0"
-            }`}
+            className={`absolute right-0 bottom-0 top-0 w-full lg:w-[68%] xl:w-[64%] h-full object-cover object-[78%_center] will-change-transform transition-opacity duration-1000 ease-in-out ${isVideoLoaded ? "opacity-100" : "opacity-0"
+              }`}
             style={{
               transform: `translate3d(0, ${heroProgress * 140}px, 0) scale(${1 + heroProgress * 0.18})`,
               filter: `brightness(${1.36 - heroProgress * 0.12}) contrast(0.86)`,
@@ -465,17 +460,17 @@ export default function HomePage() {
         SECTION 6: GET INVOLVED (Ultra-Compact 4 Rows Layout)
         ============================================================
       */}
-      <section className="pt-8 sm:pt-10 pb-0 bg-[#16241F] text-[#F5F2EB] relative overflow-hidden border-t border-[#E5E0D5]">
+      <section className="pt-6 sm:pt-10 pb-0 bg-[#16241F] text-[#F5F2EB] relative overflow-hidden border-t border-[#E5E0D5]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
           {/* Row 1: Badge */}
           <div>
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#E96832]/20 border border-[#E96832]/35 text-[11px] font-bold uppercase tracking-wider text-[#FF9E73]">
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#E96832]/20 border border-[#E96832]/35 text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-[#FF9E73]">
               Get Involved
             </span>
           </div>
 
           {/* Row 2: Headline (Single line on desktop) */}
-          <h2 className="text-lg sm:text-2xl md:text-[28px] font-black text-white leading-tight font-display md:whitespace-nowrap mt-2">
+          <h2 className="text-[17px] sm:text-2xl md:text-[28px] font-black text-white leading-tight font-display md:whitespace-nowrap mt-2">
             The change we seek begins with the choices we make.
           </h2>
 
@@ -485,7 +480,7 @@ export default function HomePage() {
           </p>
 
           {/* Row 4: Button */}
-          <div className="mt-3.5 mb-7 sm:mb-8">
+          <div className="mt-3.5 mb-6 sm:mb-8">
             <Link
               href="/get-involved"
               className="group inline-flex items-center gap-2 bg-[#E96832] hover:bg-[#CF4935] text-white font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-200 hover:scale-[1.02]"

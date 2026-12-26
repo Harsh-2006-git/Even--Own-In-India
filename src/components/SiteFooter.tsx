@@ -6,12 +6,12 @@ import { ShieldCheck, Sparkles } from "lucide-react";
 export default function SiteFooter() {
   return (
     <footer className="w-full bg-[#0D1110] text-[#E5E7EB] border-t border-white/10">
-      <div className="max-w-[1360px] mx-auto px-6 sm:px-10 lg:px-14 pt-14 lg:pt-16 pb-8">
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-10 lg:px-14 pt-10 lg:pt-16 pb-6 lg:pb-8">
         
         {/* ========================================================
             MAIN 3-COLUMN FOOTER CONTENT
             ======================================================== */}
-        <div className="relative grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14">
+        <div className="relative grid grid-cols-1 md:grid-cols-12 gap-7 lg:gap-14">
           
           {/* --------------------------------------------------------
               COLUMN 1: BRAND, MISSION & VERIFICATION
@@ -49,11 +49,11 @@ export default function SiteFooter() {
           {/* --------------------------------------------------------
               COLUMN 2: NAVIGATION
               -------------------------------------------------------- */}
-          <div className="md:col-span-3 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#9CA3AF]">
+          <div className="md:col-span-3 space-y-2.5 lg:space-y-4">
+            <h4 className="text-[11px] lg:text-xs font-bold uppercase tracking-widest text-[#9CA3AF]">
               NAVIGATION
             </h4>
-            <ul className="space-y-2.5 text-sm text-[#D1D5DB]">
+            <ul className="grid grid-cols-2 md:grid-cols-1 gap-x-4 gap-y-2 text-[13px] lg:text-sm text-[#D1D5DB]">
               <li>
                 <Link href="/" className="hover:text-white transition-colors">
                   Home
@@ -90,11 +90,11 @@ export default function SiteFooter() {
           {/* --------------------------------------------------------
               COLUMN 3: CORE CIVIC THEMES
               -------------------------------------------------------- */}
-          <div className="md:col-span-4 space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-widest text-[#9CA3AF]">
+          <div className="md:col-span-4 space-y-2.5 lg:space-y-4">
+            <h4 className="text-[11px] lg:text-xs font-bold uppercase tracking-widest text-[#9CA3AF]">
               CORE CIVIC THEMES
             </h4>
-            <ul className="space-y-2.5 text-xs sm:text-[13px] text-[#D1D5DB]">
+            <ul className="space-y-1.5 lg:space-y-2.5 text-xs sm:text-[13px] text-[#D1D5DB]">
               <li className="flex items-start gap-2">
                 <span className="text-[#E96832] font-bold font-mono shrink-0">01.</span>
                 <span>On the Road: Less Horn. More Sense.</span>
@@ -137,9 +137,9 @@ export default function SiteFooter() {
         {/* ========================================================
             BOTTOM SUB-FOOTER
             ======================================================== */}
-        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#9CA3AF]">
+        <div className="mt-8 lg:mt-12 pt-5 lg:pt-6 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-4 text-[11.5px] lg:text-xs text-[#9CA3AF]">
           <p>© Own It India. All rights reserved.</p>
-          <div className="flex items-center gap-5 sm:gap-6">
+          <div className="flex flex-wrap justify-center items-center gap-3.5 sm:gap-6">
             <Link href="/contact" className="hover:text-white transition-colors">
               Contact
             </Link>
